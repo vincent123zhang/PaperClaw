@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">LitSearch controlled agent comparison</title>
+  <desc id="desc">Horizontal grouped bars compare recall at five and recall at ten for Raw Ripgrep Agent, Codex plus Retrieval Skill, PaSa Selector, and PaperClaw. PaperClaw has the highest reported values.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <linearGradient id="paper5" x1="0" x2="1">
+      <stop offset="0" stop-color="#14B8A6"/>
+      <stop offset="1" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="paper10" x1="0" x2="1">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#4F46E5"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-30%" width="120%" height="180%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.15"/>
+    </filter>
+    <style>
+      .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .title { font-size: 34px; font-weight: 750; fill: #0F172A; }
+      .subtitle { font-size: 17px; fill: #475569; }
+      .label { font-size: 18px; font-weight: 650; fill: #1E293B; }
+      .tick { font-size: 14px; fill: #64748B; }
+      .value { font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .note { font-size: 14px; fill: #64748B; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="720" rx="24" fill="url(#bg)"/>
+  <text x="54" y="58" class="sans title">LitSearch: controlled agent comparison</text>
+  <text x="54" y="88" class="sans subtitle">Recall in percentage points; all systems use the same author-provided Top-1000 sandbox (R@1000 = 97.52)</text>
+
+  <rect x="844" y="42" width="18" height="18" rx="4" fill="#5B8FF9"/>
+  <text x="871" y="57" class="sans tick">R@5</text>
+  <rect x="932" y="42" width="18" height="18" rx="4" fill="#7C3AED"/>
+  <text x="959" y="57" class="sans tick">R@10</text>
+
+  <!-- Plot grid: x=270..1070 maps 0..100 -->
+  <line x1="270" y1="126" x2="270" y2="604" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="430" y1="126" x2="430" y2="604" stroke="#E2E8F0"/>
+  <line x1="590" y1="126" x2="590" y2="604" stroke="#E2E8F0"/>
+  <line x1="750" y1="126" x2="750" y2="604" stroke="#E2E8F0"/>
+  <line x1="910" y1="126" x2="910" y2="604" stroke="#E2E8F0"/>
+  <line x1="1070" y1="126" x2="1070" y2="604" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="270" y="624" text-anchor="middle" class="sans tick">0</text>
+  <text x="430" y="624" text-anchor="middle" class="sans tick">20</text>
+  <text x="590" y="624" text-anchor="middle" class="sans tick">40</text>
+  <text x="750" y="624" text-anchor="middle" class="sans tick">60</text>
+  <text x="910" y="624" text-anchor="middle" class="sans tick">80</text>
+  <text x="1070" y="624" text-anchor="middle" class="sans tick">100</text>
+
+  <!-- Raw Ripgrep -->
+  <text x="244" y="167" text-anchor="end" class="sans label">Raw Ripgrep Agent</text>
+  <rect x="270" y="140" width="495.44" height="28" rx="7" fill="#93C5FD"/>
+  <rect x="270" y="176" width="526.16" height="28" rx="7" fill="#A78BFA"/>
+  <text x="777" y="160" class="sans value">61.93</text>
+  <text x="808" y="196" class="sans value">65.77</text>
+
+  <!-- Codex -->
+  <text x="244" y="281" text-anchor="end" class="sans label">Codex + Retrieval Skill</text>
+  <text x="244" y="303" text-anchor="end" class="sans tick">local setup</text>
+  <rect x="270" y="254" width="513.84" height="28" rx="7" fill="#93C5FD"/>
+  <rect x="270" y="290" width="572.80" height="28" rx="7" fill="#A78BFA"/>
+  <text x="795" y="274" class="sans value">64.23</text>
+  <text x="854" y="310" class="sans value">71.60</text>
+
+  <!-- PaSa -->
+  <text x="244" y="395" text-anchor="end" class="sans label">PaSa Selector</text>
+  <text x="244" y="417" text-anchor="end" class="sans tick">local run</text>
+  <rect x="270" y="368" width="522.56" height="28" rx="7" fill="#93C5FD"/>
+  <rect x="270" y="404" width="598.80" height="28" rx="7" fill="#A78BFA"/>
+  <text x="804" y="388" class="sans value">65.32</text>
+  <text x="880" y="424" class="sans value">74.85</text>
+
+  <!-- PaperClaw highlight -->
+  <rect x="32" y="473" width="1118" height="112" rx="18" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="244" y="520" text-anchor="end" class="sans label" fill="#047857">PaperClaw</text>
+  <rect x="270" y="488" width="607.04" height="30" rx="8" fill="url(#paper5)" filter="url(#shadow)"/>
+  <rect x="270" y="526" width="629.76" height="30" rx="8" fill="url(#paper10)" filter="url(#shadow)"/>
+  <text x="889" y="509" class="sans value" fill="#065F46">75.88</text>
+  <text x="912" y="547" class="sans value" fill="#3730A3">78.72</text>
+
+  <text x="54" y="668" class="sans note">Source: author-provided local experiment logs. “Codex + Retrieval Skill” is not an official OpenAI result.</text>
+  <text x="54" y="692" class="sans note">See benchmarks/README.md for provenance and reproduction limitations.</text>
+</svg>

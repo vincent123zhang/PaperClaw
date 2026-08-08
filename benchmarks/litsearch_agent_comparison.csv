@@ -1,0 +1,5 @@
+system,sandbox_recall_at_1000,recall_at_5,recall_at_10,ndcg_at_5,ndcg_at_10,mrr,units,provenance
+Raw Ripgrep Agent,97.52,61.93,65.77,52.64,53.37,56.35,percentage_points,author-provided local run
+Codex + Retrieval Skill,97.52,64.23,71.60,54.02,55.22,56.26,percentage_points,author-provided local setup; not an official OpenAI result
+PaSa Selector,97.52,65.32,74.85,55.04,56.57,59.43,percentage_points,author-provided local run
+PaperClaw,97.52,75.88,78.72,66.93,67.44,69.58,percentage_points,author-provided local run

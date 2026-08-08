@@ -1,0 +1,5 @@
+paper_id	title	abstract
+demo-001	Bounded Evidence Search for Long Scientific Documents	We study a synthetic paper-retrieval setting in which metadata retrieves candidates and an agent inspects local evidence windows under a fixed observation budget.
+demo-002	Query-Aware Ranking of Regular-Expression Matches	This synthetic study reranks text windows produced by executable regular-expression search using the original research query as the relevance anchor.
+demo-003	Planning Coverage for Multi-Constraint Literature Queries	We present a synthetic planning mechanism that tracks whether topic, method, dataset, and experimental constraints have been investigated.
+demo-004	Unrelated Methods for Image Color Transfer	This synthetic negative example concerns image color transfer and is included to demonstrate candidate discrimination.

@@ -1,0 +1,5 @@
+metric,without_compaction,with_compaction,relative_reduction,unit,provenance
+estimated_tokens_per_request,61500,34100,44.5,estimated_tokens,author-provided aggregate local run
+agent_turns_per_query,16.50,8.16,50.5,turns,author-provided aggregate local run
+grep_calls_per_query,27.84,8.34,70.0,calls,author-provided aggregate local run
+time_per_query,62.53,50.50,19.2,seconds,author-provided aggregate local run

@@ -1,0 +1,132 @@
+# PaperClaw public configuration.
+# Secrets belong in `.env`; never place API keys in this file.
+
+llm:
+  # Override without editing YAML: PAPERCLAW_LLM_PROFILE=<profile-name>
+  active_profile: "glm5.1"
+  default_model: "openai/glm-5.1"
+  fallback_model: "openai/glm-5.1"
+  max_tokens: 128000
+  base_url: "https://open.bigmodel.cn/api/coding/paas/v4"
+  api_key_env: "OPENAI_API_KEY"
+  reasoning_effort: "xhigh"
+  max_retries: 3
+  retry_base_delay_ms: 500
+  profiles:
+    glm5.1:
+      default_model: "openai/glm-5.1"
+      fallback_model: "openai/glm-5.1"
+      max_tokens: 128000
+      base_url: "https://open.bigmodel.cn/api/coding/paas/v4"
+      api_key_env: "OPENAI_API_KEY"
+      reasoning_effort: "xhigh"
+      max_retries: 3
+      retry_base_delay_ms: 500
+    minimax-anthropic:
+      default_model: "anthropic/MiniMax-M2.7-highspeed"
+      fallback_model: "anthropic/MiniMax-M2.7-highspeed"
+      max_tokens: 128000
+      base_url: "https://api.minimaxi.com/anthropic"
+      api_key_env: "ANTHROPIC_AUTH_TOKEN"
+      api_key_envs:
+        - "ANTHROPIC_AUTH_TOKEN"
+        - "MINIMAX_API_KEY"
+      timeout_ms: 30000
+      reasoning_effort: ""
+      max_retries: 3
+      retry_base_delay_ms: 500
+    local-anthropic:
+      # Example for an Anthropic-Messages-compatible local gateway.
+      default_model: "anthropic/local-model"
+      fallback_model: "anthropic/local-model"
+      max_tokens: 32768
+      base_url: "http://127.0.0.1:8102"
+      api_key_env: "LOCAL_LLM_API_KEY"
+      timeout_ms: 90000
+      reasoning_effort: ""
+      max_retries: 3
+      retry_base_delay_ms: 500
+
+limits:
+  max_turns: 25
+  max_search: 100
+  plan_enforcement_enabled: true
+  # One assistant turn may contain several grep calls; it counts as one round.
+  grep_search_max_rounds_per_plan_task: 5
+  grep_search_max_outside_plan_task: 5
+  # Compact completed grep observations before the next task is investigated.
+  grep_result_compaction_enabled: true
+  # 0 keeps every paper_id/title pointer in the compact representation.
+  grep_result_compaction_candidate_limit: 0
+
+hooks:
+  top_k: 30
+
+paper_search:
+  # Local corpus files. See examples/ and README.md for their schemas.
+  corpus_path: "corpus.tsv"
+  vector_sidecar_full_text_corpus_path: "./data/corpus_full.tsv"
+  target_results: 30
+  max_results: 100
+
+  # Query-conditioned candidate sandbox:
+  # BM25(original) + BM25(rewrite) + HyDE dense retrieval -> weighted RRF.
+  vector_sidecar_runtime_enabled: true
+  vector_sidecar_embedding_url: "http://127.0.0.1:8001/encode"
+  vector_sidecar_qdrant_url: "http://127.0.0.1:6333"
+  vector_sidecar_collection: "litsearch_papers_jina_1024"
+  vector_sidecar_top_k: 2000
+  bm25_top_k: 2000
+  vector_sidecar_output_top_k: 1000
+  rrf_k: 60
+  vector_weight: 2.0
+  vector_sidecar_qdrant_exact: true
+  vector_sidecar_dir: "vector_sidecar_runtime"
+  vector_sidecar_abstract_chars: 2000
+  vector_sidecar_include_full_text: true
+  vector_sidecar_full_text_chars: 0
+  vector_sidecar_timeout_seconds: 30
+  # `fallback` uses data/corpus.tsv if an external retrieval service is absent.
+  vector_sidecar_fail_mode: "fallback"
+
+  # LLM query rewrite / HyDE generation.
+  search_keyword_suggestions_prompt_enabled: false
+  rewrite_hints_context_enabled: true
+  query_rewrite_provider: "openai"
+  query_rewrite_model: "glm-5.1"
+  query_rewrite_base_url: "https://open.bigmodel.cn/api/coding/paas/v4"
+  query_rewrite_api_key_env: "OPENAI_API_KEY"
+
+  # Query-aware document and snippet reranking.
+  rerank_enabled: true
+  # Override without editing YAML: PAPERCLAW_RERANK_PROFILE=<profile-name>
+  rerank_active_profile: "jina-local"
+  rerank_profiles:
+    jina-local:
+      base_url: "http://127.0.0.1:8004"
+    custom-local:
+      base_url: "http://127.0.0.1:8002"
+  rerank_base_url: "http://127.0.0.1:8004"
+  rerank_timeout_seconds: 30
+  rerank_top_k: 100
+  rerank_abstract_chars: 1500
+
+tools:
+  cache_dir: "./cache"
+  grep_search_data_root: "./data"
+  grep_search_default_max_matches: 200
+  grep_search_hard_max_matches: 200
+  grep_search_max_unique_paper_ids: 30
+  grep_search_too_broad_full_abstract_top_k: 50
+  grep_search_timeout_seconds: 30
+  grep_search_max_result_size_chars: 0
+  grep_search_reflect_footer_enabled: false
+
+  # GrepRank full-text evidence windows.
+  grep_search_fulltext_snippet_n: 1
+  grep_search_fulltext_snippet_enabled: true
+  grep_search_fulltext_snippet_candidate_n: 4
+  grep_search_fulltext_snippet_rerank_enabled: true
+  grep_search_fulltext_snippet_rerank_threshold: 2
+  grep_search_fulltext_snippet_rerank_timeout_seconds: 5
+  grep_search_fulltext_context_words: 50

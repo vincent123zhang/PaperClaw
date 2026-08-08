@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="title desc">
+  <title id="title">PaperClaw architecture</title>
+  <desc id="desc">PaperClaw retrieves candidates from title and abstract, fuses three metadata rankings into a top one thousand sandbox, attaches full text after selection, and uses a two-tool agent harness with GrepRank to produce ranked paper identifiers.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#EEF2FF"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" x2="1">
+      <stop offset="0" stop-color="#6D5CE7"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" x2="1">
+      <stop offset="0" stop-color="#0F766E"/>
+      <stop offset="1" stop-color="#0891B2"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowViolet" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6D5CE7"/>
+    </marker>
+    <style>
+      .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .title { font-size: 38px; font-weight: 750; fill: #0F172A; }
+      .subtitle { font-size: 19px; fill: #475569; }
+      .box-title { font-size: 22px; font-weight: 700; fill: #0F172A; }
+      .body { font-size: 17px; fill: #334155; }
+      .small { font-size: 15px; fill: #64748B; }
+      .inverse { fill: #FFFFFF; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="820" fill="url(#bg)"/>
+  <text x="64" y="62" class="sans title">PaperClaw: metadata-first, full-text-second</text>
+  <text x="64" y="96" class="sans subtitle">A bounded agent harness for query-aware scientific paper retrieval</text>
+  <rect x="1174" y="42" width="360" height="42" rx="21" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="1354" y="69" text-anchor="middle" class="sans body" fill="#9A3412">Full text is attached only after Top-1000</text>
+
+  <!-- Query -->
+  <rect x="62" y="202" width="150" height="104" rx="20" fill="#FFFFFF" stroke="#CBD5E1" filter="url(#shadow)"/>
+  <circle cx="100" cy="238" r="18" fill="#EDE9FE"/>
+  <path d="M92 238h16M100 230v16" stroke="#6D5CE7" stroke-width="3" stroke-linecap="round"/>
+  <text x="158" y="241" class="sans box-title" text-anchor="middle">Query</text>
+  <text x="137" y="274" class="sans small" text-anchor="middle">research need q</text>
+
+  <!-- Candidate discovery -->
+  <rect x="270" y="132" width="430" height="244" rx="24" fill="#FFFFFF" stroke="#C7D2FE" filter="url(#shadow)"/>
+  <text x="300" y="171" class="sans box-title">Metadata retrieval</text>
+  <rect x="532" y="148" width="138" height="30" rx="15" fill="#EEF2FF"/>
+  <text x="601" y="168" text-anchor="middle" class="sans small" fill="#4F46E5">title + abstract only</text>
+
+  <rect x="300" y="198" width="370" height="45" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <circle cx="324" cy="220" r="8" fill="#6D5CE7"/>
+  <text x="343" y="226" class="sans body">BM25(original query)</text>
+  <text x="649" y="226" class="sans small" text-anchor="end">Top-2000</text>
+
+  <rect x="300" y="252" width="370" height="45" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <circle cx="324" cy="274" r="8" fill="#8B5CF6"/>
+  <text x="343" y="280" class="sans body">BM25(rewritten query)</text>
+  <text x="649" y="280" class="sans small" text-anchor="end">Top-2000</text>
+
+  <rect x="300" y="306" width="370" height="45" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <circle cx="324" cy="328" r="8" fill="#0891B2"/>
+  <text x="343" y="334" class="sans body">HyDE dense retrieval (Qdrant)</text>
+  <text x="649" y="334" class="sans small" text-anchor="end">Top-2000</text>
+
+  <!-- RRF -->
+  <rect x="760" y="198" width="194" height="112" rx="22" fill="url(#violet)" filter="url(#shadow)"/>
+  <text x="857" y="240" text-anchor="middle" class="sans box-title inverse">Weighted RRF</text>
+  <text x="857" y="271" text-anchor="middle" class="sans body inverse">1 : 1 : 2</text>
+  <text x="857" y="294" text-anchor="middle" class="sans small inverse">k = 60</text>
+
+  <!-- Sandbox -->
+  <rect x="1020" y="132" width="414" height="244" rx="24" fill="#FFFFFF" stroke="#99F6E4" filter="url(#shadow)"/>
+  <text x="1050" y="171" class="sans box-title">Query sandbox</text>
+  <rect x="1262" y="148" width="142" height="30" rx="15" fill="#CCFBF1"/>
+  <text x="1333" y="168" text-anchor="middle" class="sans small" fill="#0F766E">bounded Top-1000</text>
+  <rect x="1050" y="198" width="354" height="54" rx="12" fill="#F0FDFA" stroke="#99F6E4"/>
+  <text x="1072" y="222" class="sans body">paper_id · RRF score · title · abstract</text>
+  <text x="1072" y="243" class="sans small">ranked metadata from candidate discovery</text>
+  <rect x="1050" y="268" width="354" height="74" rx="12" fill="#ECFEFF" stroke="#A5F3FC"/>
+  <text x="1072" y="294" class="sans body" font-weight="700">+ original full_text joined by paper_id</text>
+  <text x="1072" y="319" class="sans small">searchable by GrepRank; never placed in context wholesale</text>
+
+  <!-- Full text store -->
+  <rect x="1052" y="414" width="350" height="62" rx="18" fill="#FFFFFF" stroke="#67E8F9"/>
+  <path d="M1079 434h24v25h-24z M1085 429h18v7" fill="none" stroke="#0891B2" stroke-width="2"/>
+  <text x="1118" y="441" class="sans body" font-weight="700">User-supplied full-text TSV</text>
+  <text x="1118" y="462" class="sans small mono">paper_id → full_text</text>
+
+  <!-- Agent harness -->
+  <rect x="156" y="526" width="1278" height="230" rx="28" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2" filter="url(#shadow)"/>
+  <text x="190" y="566" class="sans box-title">PaperClaw agent harness</text>
+  <text x="1401" y="565" text-anchor="end" class="sans small">stable agent loop · two exposed tools</text>
+
+  <rect x="194" y="600" width="240" height="116" rx="18" fill="#F5F3FF" stroke="#DDD6FE"/>
+  <text x="314" y="634" text-anchor="middle" class="sans box-title">research_plan</text>
+  <text x="314" y="663" text-anchor="middle" class="sans body">coverage state</text>
+  <text x="314" y="689" text-anchor="middle" class="sans small">directions · status · findings</text>
+
+  <rect x="484" y="600" width="244" height="116" rx="18" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="606" y="634" text-anchor="middle" class="sans box-title">LLM policy</text>
+  <text x="606" y="663" text-anchor="middle" class="sans body">propose / inspect / revise</text>
+  <text x="606" y="689" text-anchor="middle" class="sans small">chooses the next lexical hypothesis</text>
+
+  <rect x="778" y="584" width="300" height="148" rx="20" fill="url(#cyan)"/>
+  <text x="928" y="620" text-anchor="middle" class="sans box-title inverse">GrepRank</text>
+  <text x="928" y="650" text-anchor="middle" class="sans body inverse">ripgrep over sandbox full text</text>
+  <text x="928" y="677" text-anchor="middle" class="sans small inverse">width gate · bounded hit windows</text>
+  <text x="928" y="704" text-anchor="middle" class="sans small inverse">query-aware evidence exposure</text>
+
+  <rect x="1128" y="600" width="270" height="116" rx="18" fill="#FFF7ED" stroke="#FED7AA"/>
+  <text x="1263" y="634" text-anchor="middle" class="sans box-title">Runtime controls</text>
+  <text x="1263" y="663" text-anchor="middle" class="sans body">hooks + compaction</text>
+  <text x="1263" y="689" text-anchor="middle" class="sans small">limits · completion · provenance</text>
+
+  <!-- Arrows -->
+  <path d="M212 254H256" stroke="#64748B" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M700 254H744" stroke="#64748B" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M954 254H1004" stroke="#64748B" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M1227 414V390" stroke="#0891B2" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M1227 376V505H928V568" stroke="#64748B" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M434 658H468" stroke="#6D5CE7" stroke-width="3" fill="none" marker-end="url(#arrowViolet)"/>
+  <path d="M728 658H762" stroke="#6D5CE7" stroke-width="3" fill="none" marker-end="url(#arrowViolet)"/>
+  <path d="M1078 658H1112" stroke="#6D5CE7" stroke-width="3" fill="none" marker-end="url(#arrowViolet)"/>
+  <path d="M606 716V740H314V722" stroke="#8B5CF6" stroke-width="2.5" stroke-dasharray="7 6" fill="none" marker-end="url(#arrowViolet)"/>
+
+  <rect x="1460" y="612" width="112" height="92" rx="16" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="1516" y="647" text-anchor="middle" class="sans body" font-weight="700">Ranked</text>
+  <text x="1516" y="674" text-anchor="middle" class="sans body" font-weight="700">paper IDs</text>
+  <path d="M1434 658H1446" stroke="#64748B" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+</svg>

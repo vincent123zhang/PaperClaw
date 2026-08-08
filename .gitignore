@@ -1,0 +1,35 @@
+# Secrets and local overrides
+.env
+.env.*
+!.env.example
+
+# Paper corpora and generated retrieval state
+data/
+dataset/
+cache/
+eval_logs/
+vector_sidecar_runtime/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+dist/
+build/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Model caches
+.cache/
+models/
+*.safetensors
+*.gguf
