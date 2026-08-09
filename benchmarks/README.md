@@ -5,6 +5,7 @@ This directory records the values displayed in the project README. It does not c
 ## What is included
 
 - `litsearch_agent_comparison.csv`: controlled LitSearch comparison reported in percentage points.
+- `paperclaw_litsearch_full_metrics.csv`: complete cutoff metrics for the latest author-provided PaperClaw LitSearch run.
 - `context_compaction.csv`: author-provided aggregate trajectory/runtime measurements with and without context compaction.
 
 ## Source status
@@ -16,7 +17,7 @@ The labels must therefore be interpreted carefully:
 - **PaperClaw**, **Raw Ripgrep Agent**, and **PaSa Selector** refer to the author's local implementations/configurations.
 - **Codex + Retrieval Skill** refers to a local experimental setup. It is not an official OpenAI benchmark result and should not be cited as one.
 - `Sandbox R@1000` is gold-paper coverage before agent interaction. Equal coverage controls candidate availability; it does not imply that every system observes or ranks evidence identically.
-- Metrics in CSV files are percentage points (`75.88` means `0.7588`).
+- Metrics in CSV files are percentage points (`87.52` means `0.8752`).
 
 ## Minimum information for a reproducible claim
 

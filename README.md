@@ -171,9 +171,9 @@ Scores are agent-produced relevance scores clamped to `[0, 1]`; they are not cal
 | Raw Ripgrep Agent | 97.52 | 61.93 | 65.77 | 52.64 | 53.37 | 56.35 |
 | Codex + Retrieval Skill (local setup) | 97.52 | 64.23 | 71.60 | 54.02 | 55.22 | 56.26 |
 | PaSa Selector (local run) | 97.52 | 65.32 | 74.85 | 55.04 | 56.57 | 59.43 |
-| **PaperClaw** | **97.52** | **75.88** | **78.72** | **66.93** | **67.44** | **69.58** |
+| **PaperClaw** | **97.52** | **87.52** | **90.72** | **70.34** | **70.89** | **72.72** |
 
-These are percentage points. In particular, “Codex + Retrieval Skill” names a local experimental setup and is **not** an official OpenAI result. Aggregate context-compaction measurements are available in [`benchmarks/context_compaction.csv`](benchmarks/context_compaction.csv).
+These are percentage points. In particular, “Codex + Retrieval Skill” names a local experimental setup and is **not** an official OpenAI result. The complete cutoff metrics for the reported PaperClaw run are available in [`benchmarks/paperclaw_litsearch_full_metrics.csv`](benchmarks/paperclaw_litsearch_full_metrics.csv), and aggregate context-compaction measurements are available in [`benchmarks/context_compaction.csv`](benchmarks/context_compaction.csv).
 
 ## Evaluation
 
