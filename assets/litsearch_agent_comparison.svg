@@ -78,10 +78,10 @@
   <!-- PaperClaw highlight -->
   <rect x="32" y="473" width="1118" height="112" rx="18" fill="#ECFDF5" stroke="#A7F3D0"/>
   <text x="244" y="520" text-anchor="end" class="sans label" fill="#047857">PaperClaw</text>
-  <rect x="270" y="488" width="607.04" height="30" rx="8" fill="url(#paper5)" filter="url(#shadow)"/>
-  <rect x="270" y="526" width="629.76" height="30" rx="8" fill="url(#paper10)" filter="url(#shadow)"/>
-  <text x="889" y="509" class="sans value" fill="#065F46">75.88</text>
-  <text x="912" y="547" class="sans value" fill="#3730A3">78.72</text>
+  <rect x="270" y="488" width="700.16" height="30" rx="8" fill="url(#paper5)" filter="url(#shadow)"/>
+  <rect x="270" y="526" width="725.76" height="30" rx="8" fill="url(#paper10)" filter="url(#shadow)"/>
+  <text x="982" y="509" class="sans value" fill="#065F46">87.52</text>
+  <text x="1008" y="547" class="sans value" fill="#3730A3">90.72</text>
 
   <text x="54" y="668" class="sans note">Source: author-provided local experiment logs. “Codex + Retrieval Skill” is not an official OpenAI result.</text>
   <text x="54" y="692" class="sans note">See benchmarks/README.md for provenance and reproduction limitations.</text>
