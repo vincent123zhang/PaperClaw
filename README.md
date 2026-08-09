@@ -164,7 +164,7 @@ Scores are agent-produced relevance scores clamped to `[0, 1]`; they are not cal
 > [!NOTE]
 > The following values come from author-provided local experiment logs and have not been independently reproduced from this sanitized release snapshot. See [benchmarks/README.md](benchmarks/README.md) before citing them.
 
-![LitSearch controlled agent comparison](assets/litsearch_agent_comparison.svg)
+![LitSearch controlled agent comparison](assets/litsearch_agent_comparison_v2.png)
 
 | System | Sandbox R@1000 | R@5 | R@10 | NDCG@5 | NDCG@10 | MRR |
 |---|---:|---:|---:|---:|---:|---:|
